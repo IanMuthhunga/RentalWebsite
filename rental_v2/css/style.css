@@ -1,0 +1,129 @@
+/* ============================================================
+   Rental Property Management System - Stylesheet
+   ============================================================ */
+
+:root {
+    --primary:    #1a5276;
+    --secondary:  #2980b9;
+    --success:    #1e8449;
+    --warning:    #d68910;
+    --danger:     #c0392b;
+    --sidebar-w:  240px;
+    --topbar-h:   56px;
+    --bg:         #f0f4f8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', sans-serif; background: var(--bg); }
+
+/* ── SIDEBAR ─────────────────────────────────────────────── */
+.sidebar {
+    position: fixed; top: 0; left: 0;
+    width: var(--sidebar-w); height: 100vh;
+    background: var(--primary);
+    display: flex; flex-direction: column;
+    transition: width .3s ease; z-index: 1000; overflow-x: hidden;
+}
+.sidebar.collapsed { width: 60px; }
+.sidebar-brand {
+    padding: 18px 20px; color: #fff;
+    font-size: 1.15rem; font-weight: 700;
+    border-bottom: 1px solid rgba(255,255,255,.15);
+    white-space: nowrap;
+}
+.sidebar-nav { list-style: none; padding: 10px 0; flex: 1; }
+.sidebar-nav li a {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 20px; color: rgba(255,255,255,.8);
+    text-decoration: none; font-size: .92rem;
+    transition: background .2s, color .2s; white-space: nowrap;
+}
+.sidebar-nav li a:hover,
+.sidebar-nav li a.active {
+    background: rgba(255,255,255,.15); color: #fff;
+    border-left: 3px solid #fff;
+}
+.sidebar-nav li a i { width: 20px; text-align: center; font-size: 1rem; }
+
+/* ── MAIN CONTENT ────────────────────────────────────────── */
+.main-content {
+    margin-left: var(--sidebar-w);
+    transition: margin-left .3s ease; min-height: 100vh;
+}
+.main-content.expanded { margin-left: 60px; }
+
+/* ── TOPBAR ──────────────────────────────────────────────── */
+.topbar {
+    position: sticky; top: 0; z-index: 999;
+    background: #fff; height: var(--topbar-h);
+    display: flex; align-items: center; gap: 16px;
+    padding: 0 24px; border-bottom: 1px solid #dee2e6;
+    box-shadow: 0 2px 6px rgba(0,0,0,.06);
+}
+.topbar-title { font-weight: 600; font-size: 1.1rem; color: var(--primary); flex: 1; }
+.topbar-date  { font-size: .85rem; color: #888; }
+
+/* ── CONTENT AREA ────────────────────────────────────────── */
+.content-area { padding: 24px; }
+
+/* ── STAT CARDS ──────────────────────────────────────────── */
+.stat-card {
+    border-radius: 12px; padding: 20px 24px;
+    display: flex; align-items: center; gap: 20px;
+    color: #fff; box-shadow: 0 4px 12px rgba(0,0,0,.12);
+}
+.stat-card.blue   { background: linear-gradient(135deg, #1a5276, #2980b9); }
+.stat-card.green  { background: linear-gradient(135deg, #1e8449, #27ae60); }
+.stat-card.orange { background: linear-gradient(135deg, #b7770d, #f39c12); }
+.stat-card.red    { background: linear-gradient(135deg, #922b21, #e74c3c); }
+.stat-icon { font-size: 2.2rem; opacity: .85; }
+.stat-number { font-size: 2rem; font-weight: 700; line-height: 1; }
+.stat-label  { font-size: .85rem; opacity: .9; margin-top: 4px; }
+
+/* ── CARDS ───────────────────────────────────────────────── */
+.card { border: none; border-radius: 10px; }
+.card-header { font-weight: 600; border-radius: 10px 10px 0 0 !important; }
+
+/* ── TABLES ──────────────────────────────────────────────── */
+.table th { font-size: .82rem; text-transform: uppercase; color: #555; letter-spacing: .04em; }
+.table td { vertical-align: middle; font-size: .9rem; }
+
+/* ── FORMS ───────────────────────────────────────────────── */
+.form-label { font-weight: 600; font-size: .88rem; color: #444; }
+.form-control:focus, .form-select:focus {
+    border-color: var(--secondary); box-shadow: 0 0 0 .2rem rgba(41,128,185,.25);
+}
+.btn-primary   { background: var(--primary); border-color: var(--primary); }
+.btn-primary:hover { background: var(--secondary); border-color: var(--secondary); }
+
+/* ── PAGE HEADER ─────────────────────────────────────────── */
+.page-header {
+    background: #fff; border-radius: 10px;
+    padding: 18px 24px; margin-bottom: 24px;
+    display: flex; justify-content: space-between; align-items: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,.06);
+}
+.page-header h4 { margin: 0; color: var(--primary); font-weight: 700; }
+
+/* ── BADGES ──────────────────────────────────────────────── */
+.badge { font-size: .78rem; padding: .35em .65em; }
+
+/* ── MODAL ───────────────────────────────────────────────── */
+.modal-header { background: var(--primary); color: #fff; }
+.modal-header .btn-close { filter: invert(1); }
+
+/* ── ALERTS ──────────────────────────────────────────────── */
+#alert-container {
+    position: fixed; top: 70px; right: 20px;
+    z-index: 9999; width: 340px;
+}
+
+/* ── SEARCH BAR ──────────────────────────────────────────── */
+.search-bar { max-width: 280px; }
+
+/* ── RESPONSIVE ──────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .sidebar { width: 60px; }
+    .sidebar-brand span, .sidebar-nav li a span { display: none; }
+    .main-content { margin-left: 60px; }
+}
